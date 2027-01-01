@@ -76,7 +76,7 @@ Read `docs/deployment-plan.md` before touching `deploy/`, `.github/workflows/`,
 
 - Env vars are documented in `.env.example`; nothing outside it should be assumed at runtime.
 - `.env`, `.env.local`, `.env.*.local` are gitignored — never commit real secrets into any `.env*` file.
-- Secrets for production live only in the `.env` on the droplet, written from GitHub Actions secrets on each deploy.
+- Secrets for production live only in the `.env` on the droplet, written from GitHub Actions secrets on each deploy. The exception is the edge-fallback Worker's `BYPASS_TOKEN`, stored as a Cloudflare Worker secret.
 - Use the vocabulary in `CONTEXT.md` for domain concepts; read `docs/agents/domain.md` for how domain docs and `docs/adr/` are consumed.
 - Engineering issues are GitHub Issues on `nucternal18/aolausoro.tech-2` via the `gh` CLI — see `docs/agents/issue-tracker.md`.
 

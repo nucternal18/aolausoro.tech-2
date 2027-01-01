@@ -1,6 +1,15 @@
 # Handoff — current state
 
-Latest session handoff: `.claude/hand-off/handoff-aolausoro-2026-09-12-p3-3c.md`
+Latest session handoff: `.claude/hand-off/handoff-aolausoro-2027-01-01.md`
+
+## 2027-01-01: tunnel, error pages, closed ports
+
+The site runs through a Cloudflare Tunnel with no inbound ports; SSH is over
+Tailscale; Worker `portfolio-edge-fallback` (route fails open) serves error and
+maintenance pages; apex and `www` redirect to `portfolio`. Maintenance mode and
+an app-container outage were both tested live. Payload `debug` is off in
+production. Temporary sudo for `claude-ops` is to be removed after this deploys.
+Runbook: `docs/runbooks/server-network-and-error-pages.md`.
 
 ## Standing context
 

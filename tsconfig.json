@@ -62,6 +62,6 @@
     ".next/dev/types/**/*.ts",
     "tests/**/*.ts"
   ],
-  "exclude": ["node_modules"],
+  "exclude": ["node_modules", "cloudflare/*/cloudflare.config.ts", "cloudflare/*/vite.config.ts", "cloudflare/*/node_modules"],
   "typeRoots": ["node_modules/@types", "./types/**.d.ts"]
 }

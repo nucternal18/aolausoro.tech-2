@@ -116,6 +116,7 @@ export default buildConfig({
   graphQL: {
     schemaOutputFile: path.resolve(dirname, 'generated-schema.graphql'),
   },
-  debug: true,
+  // Debug returns server stack traces in API errors, so keep it out of production.
+  debug: process.env.NODE_ENV !== 'production',
   sharp,
 })

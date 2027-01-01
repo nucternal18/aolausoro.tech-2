@@ -20,7 +20,7 @@ SCRIPT_VERSION="v1.1"
 # 3. System Updates: updates and upgrades all packages.
 # 4. Core Utilities & Security: ufw, curl, wget, git, gnupg, htop, fail2ban.
 # 5. Auto-Patching: unattended-upgrades for security updates.
-# 6. Firewall Lockdown: UFW denies all incoming except SSH/HTTP/HTTPS.
+# 6. Firewall Lockdown: UFW denies all incoming except SSH (Tailscale only, if up).
 # 7. Docker Engine: installs Docker, adds the deploy user to the docker group.
 # 8. Nginx: installs host-level Nginx (reverse proxy in front of the app
 #    container; TLS cert is a Cloudflare Origin CA cert installed by hand,
@@ -273,8 +273,9 @@ ok
 # ============================================================
 
 step "6/9" "Configuring ufw firewall"
-# Mirrors the DO Cloud Firewall documented in docs/deployment-plan.md
-# (22/80/443 only) — UFW is a second layer on the droplet itself.
+# The site is reached through a Cloudflare Tunnel (outbound only), so no web
+# ports are opened. SSH is limited to Tailscale once it is up; before that the
+# general rule stays, so a fresh host is never locked out.
 
 ufw default deny incoming >> "$LOG_FILE" 2>&1 || die "ufw deny incoming failed"
 info "Set default policy: Deny incoming"
@@ -282,10 +283,13 @@ info "Set default policy: Deny incoming"
 ufw default allow outgoing >> "$LOG_FILE" 2>&1 || die "ufw allow outgoing failed"
 info "Set default policy: Allow outgoing"
 
-ufw allow OpenSSH >> "$LOG_FILE" 2>&1 || die "ufw ssh rule failed"
-ufw allow 80/tcp >> "$LOG_FILE" 2>&1 || die "ufw http rule failed"
-ufw allow 443/tcp >> "$LOG_FILE" 2>&1 || die "ufw https rule failed"
-info "Allowed SSH, HTTP (80), and HTTPS (443)"
+if ip link show tailscale0 >/dev/null 2>&1; then
+    ufw allow in on tailscale0 to any port 22 proto tcp >> "$LOG_FILE" 2>&1 || die "ufw ssh rule failed"
+    info "Allowed SSH on tailscale0 only"
+else
+    ufw allow OpenSSH >> "$LOG_FILE" 2>&1 || die "ufw ssh rule failed"
+    info "Tailscale not found: SSH left open. Install it, re-run, then: ufw delete allow OpenSSH"
+fi
 
 ufw --force enable >> "$LOG_FILE" 2>&1 || die "ufw enable failed"
 info "Enabled UFW firewall"
@@ -422,11 +426,11 @@ IP=$(ip route get 1.1.1.1 2>/dev/null | awk '{print $7; exit}')
 DOC="docs/deployment-plan.md"
 
 echo "Remaining manual steps (see $DOC):"
-echo "  1. Point DNS for $DOMAIN at this droplet via Cloudflare (proxied)."
+echo "  1. Create the Cloudflare Tunnel for $DOMAIN (docs/runbooks/server-network-and-error-pages.md)."
 echo "  2. Issue a Cloudflare Origin CA cert and install it at"
 echo "     /etc/ssl/cloudflare/$DOMAIN.{pem,key}."
 echo "  3. Install deploy/nginx/$NGINX_CONF and reload nginx."
-echo "  4. Set Cloudflare SSL/TLS mode to Full (strict)."
+echo "  4. Keep TLS verification on in the tunnel's origin settings."
 echo "  5. Configure the 'production' GitHub Environment secrets (see the deploy workflow)."
 echo
 echo "1. Type 'exit' to log out of this root session."
