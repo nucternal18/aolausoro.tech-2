@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { handle, type Env } from '../../cloudflare/edge-fallback/src/handler'
+import { errorPage, maintenancePage } from '../../cloudflare/edge-fallback/src/pages'
 
 const URL_BASE = 'https://portfolio.aolausoro.tech'
 
@@ -29,21 +30,25 @@ describe('edge fallback: origin errors', () => {
       expect(res.headers.get('content-type')).toContain('text/html')
       expect(res.headers.get('retry-after')).toBe('60')
       expect(res.headers.get('cache-control')).toBe('no-store')
-      expect(await res.text()).toContain('temporarily unavailable')
+      expect(await res.text()).toBe(errorPage)
     },
   )
 
   it.each([200, 301, 404, 500])('passes a %i through untouched', async (status) => {
-    const res = await handle(page(), makeEnv(), originReturns(status))
+    const origin = originReturns(status)
 
+    const res = await handle(page(), makeEnv(), origin)
+
+    expect(origin).toHaveBeenCalledOnce()
     expect(res.status).toBe(status)
+    expect(await res.text()).toBe('from origin')
   })
 
   it('shows the branded page when the origin fetch throws', async () => {
     const res = await handle(page(), makeEnv(), originThrows())
 
     expect(res.status).toBe(503)
-    expect(await res.text()).toContain('temporarily unavailable')
+    expect(await res.text()).toBe(errorPage)
   })
 
   it('leaves a non-HTML error response as the origin sent it', async () => {
@@ -76,7 +81,7 @@ describe('edge fallback: maintenance mode', () => {
     const res = await handle(page(), makeEnv('on'), origin)
 
     expect(res.status).toBe(503)
-    expect(await res.text()).toContain('maintenance')
+    expect(await res.text()).toBe(maintenancePage)
     expect(origin).not.toHaveBeenCalled()
   })
 
@@ -89,8 +94,11 @@ describe('edge fallback: maintenance mode', () => {
   })
 
   it('always passes the health check through', async () => {
-    const res = await handle(page('/api/health'), makeEnv('on'), originReturns(200, 'healthy'))
+    const origin = originReturns(200, 'healthy')
 
+    const res = await handle(page('/api/health'), makeEnv('on'), origin)
+
+    expect(origin).toHaveBeenCalledOnce()
     expect(await res.text()).toBe('healthy')
   })
 
@@ -98,9 +106,12 @@ describe('edge fallback: maintenance mode', () => {
     ['header', { 'x-maintenance-bypass': 'let-me-in' }],
     ['cookie', { cookie: 'a=1; maintenance_bypass=let-me-in' }],
   ])('lets the owner through with the bypass %s', async (_kind, headers) => {
-    const res = await handle(page('/', headers), makeEnv('on'), originReturns(200))
+    const origin = originReturns(200)
 
-    expect(res.status).toBe(200)
+    const res = await handle(page('/', headers), makeEnv('on'), origin)
+
+    expect(origin).toHaveBeenCalledOnce()
+    expect(await res.text()).toBe('from origin')
   })
 
   it('rejects a wrong bypass token', async () => {

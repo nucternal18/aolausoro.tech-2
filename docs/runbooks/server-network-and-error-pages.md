@@ -51,7 +51,9 @@ add a DHCP reservation for it. Check that
    sudo bash grant-claude-access.sh '<contents of the .pub file on the Mac>'
    ```
 
-   It gives the `claude-ops` user **full root** until Phase 5.
+   It turns off SSH password login for every user, and gives the `claude-ops`
+   user **full root** until Phase 5. Add your own key first if you log in by
+   password.
 
 3. Approve the Tailscale link it prints, and disable key expiry for
    `portfolio-vm` in the Tailscale admin console.
