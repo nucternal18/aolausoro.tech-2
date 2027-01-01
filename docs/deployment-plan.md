@@ -16,6 +16,14 @@ UFW + fail2ban + Cloudflare Origin CA + self-hosted runner) and still apply —
 only the hosting layer differs from what was originally planned. DO Spaces
 (media storage, P3.3a) is unaffected and is genuinely DigitalOcean.
 
+## Network change (2027-01-01)
+
+The site is now served through a Cloudflare Tunnel, SSH is over Tailscale only,
+the router forwards and public UFW rules are gone, and a Worker serves the
+error and maintenance pages. See
+[`runbooks/server-network-and-error-pages.md`](runbooks/server-network-and-error-pages.md).
+The port-forward path in the architecture section below is the old design.
+
 ## Overview
 
 Moves the site off its old deploy — `.github/workflows/node.js.yml` ran

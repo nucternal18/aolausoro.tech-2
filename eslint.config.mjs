@@ -31,6 +31,7 @@ const eslintConfig = [
       'generated-schema.graphql',
       'prisma/generated/',
       'deploy/',
+      'cloudflare/**/.cloudflare/',
       'cypress/',
       'coverage/',
     ],

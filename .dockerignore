@@ -21,3 +21,4 @@ docs
 Dockerfile
 docker-compose.yml
 deploy
+cloudflare

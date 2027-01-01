@@ -1,0 +1,4 @@
+.cloudflare/
+dist/
+.dev.vars*
+node_modules/
