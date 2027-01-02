@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { Inter } from 'next/font/google'
 import { Providers } from '@components/providers'
@@ -22,6 +23,17 @@ const inter = Inter({
   display: 'swap',
 })
 
+// Fallback for routes without their own metadata (the home page). Pages that set
+// a title replace it, so no template: their titles already carry the site name.
+export async function generateMetadata(): Promise<Metadata> {
+  const { hero } = await getSiteSettings()
+
+  return {
+    title: `${hero.name} — ${hero.eyebrow} | aolausoro.tech`,
+    description: hero.lead,
+  }
+}
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const siteSettings = await getSiteSettings()
 
@@ -34,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           inter.variable,
         )}
       >
-        <div className="grid min-h-dvh grid-rows-[auto_1fr_auto]">
+        <div className="grid min-h-dvh grid-cols-1 grid-rows-[auto_1fr_auto]">
           <Providers>
             <Navbar nav={siteSettings.nav} email={siteSettings.contact.email} />
             <LayoutWrapper>{children}</LayoutWrapper>

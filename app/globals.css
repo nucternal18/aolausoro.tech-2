@@ -51,6 +51,7 @@
   --ring: var(--accent-hot);
 
   --radius: 0px;
+  --gutter: clamp(1rem, 4vw, 3rem);
 
   --sidebar: var(--paper);
   --sidebar-foreground: var(--ink);
@@ -306,6 +307,15 @@
     transform: translate(2px, 2px);
     box-shadow: var(--shadow-hard-press);
   }
+}
+
+/* Shared content column: full-bleed backgrounds and rules stay edge to edge,
+   what sits inside them gets a fluid gutter and a maximum width. */
+@utility page-shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
 
 @utility grid-rules {
