@@ -20,7 +20,7 @@ async function setup() {
       user: { id: userId },
       json: async () => ({ token }),
     } as unknown as PayloadRequest)
-    return { status: response.status, ...(await response.json()) }
+    return { status: response.status, ...(await response.json().catch(() => ({}))) }
   }
 }
 
@@ -61,6 +61,19 @@ describe('two-factor code attempt limit', () => {
     await guessWrong(attempt, 4)
     await attempt('owner', RIGHT)
     await guessWrong(attempt, 4)
+    expect((await attempt('owner', RIGHT)).ok).toBe(true)
+  })
+
+  it.each([
+    ['the check throws', () => Promise.reject(new Error('database unavailable'))],
+    ['the server errors', async () => Response.json({ ok: false }, { status: 500 })],
+    ['the reply is not JSON', async () => new Response('Bad gateway')],
+  ])('does not count an attempt when %s', async (_name, failure) => {
+    const attempt = await setup()
+    for (let i = 0; i < 6; i++) {
+      check.mockImplementationOnce(failure)
+      await attempt('owner', RIGHT).catch(() => {})
+    }
     expect((await attempt('owner', RIGHT)).ok).toBe(true)
   })
 

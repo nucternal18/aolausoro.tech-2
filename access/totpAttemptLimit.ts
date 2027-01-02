@@ -34,12 +34,26 @@ export const limitTotpAttempts: Plugin = (config) => {
       const count = (entry?.count ?? 0) + 1
       attempts.set(key, { count, lockedUntil: count >= MAX_ATTEMPTS ? Date.now() + LOCK_MS : 0 })
 
-      const response = await endpoint.handler(req)
+      // A failure on our side says nothing about the code, so it is not held against them.
+      const refund = () => {
+        const current = attempts.get(key)
+        if (current) attempts.set(key, { count: current.count - 1, lockedUntil: 0 })
+      }
+
+      let response: Response
+      try {
+        response = await endpoint.handler(req)
+      } catch (err) {
+        refund()
+        throw err
+      }
+
       const result = await response
         .clone()
         .json()
         .catch(() => null)
       if (result?.ok) attempts.delete(key)
+      else if (!result || response.status >= 500) refund()
       return response
     },
   })

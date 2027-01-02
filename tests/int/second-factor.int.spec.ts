@@ -1,8 +1,24 @@
 import { getPayload, type Payload } from 'payload'
 import config from '@payload-config'
-import { describe, it, beforeAll, expect } from 'vitest'
+import { describe, it, beforeAll, afterAll, expect } from 'vitest'
 
 let payload: Payload
+
+const publicSlug = `second-factor-${Date.now()}`
+const draftSlug = `${publicSlug}-draft`
+
+const content = {
+  root: {
+    type: 'root',
+    children: [
+      { type: 'paragraph', version: 1, children: [{ type: 'text', version: 1, text: 'Body.' }] },
+    ],
+    direction: null,
+    format: '',
+    indent: 0,
+    version: 1,
+  },
+} as never
 
 // What Payload puts on the request after a password login, before the code is entered.
 const passwordOnly = {
@@ -18,6 +34,23 @@ const verified = { ...(passwordOnly as object), _strategy: 'totp' } as never
 describe('second factor is enforced on data access', () => {
   beforeAll(async () => {
     payload = await getPayload({ config: await config })
+    await payload.create({ collection: 'categories', data: { title: 'Public', slug: publicSlug } })
+    for (const [slug, _status] of [
+      [publicSlug, 'published'],
+      [draftSlug, 'draft'],
+    ] as const) {
+      await payload.create({
+        collection: 'posts',
+        data: { title: slug, slug, content, _status },
+        context: { disableRevalidate: true },
+      })
+    }
+  })
+
+  afterAll(async () => {
+    const where = { slug: { in: [publicSlug, draftSlug] } }
+    await payload.delete({ collection: 'posts', where, context: { disableRevalidate: true } })
+    await payload.delete({ collection: 'categories', where })
   })
 
   it('denies private reads to a password-only session', async () => {
@@ -48,16 +81,19 @@ describe('second factor is enforced on data access', () => {
   })
 
   it('still gives a password-only session what the public can see', async () => {
-    await expect(
-      payload.find({ collection: 'projects', user: passwordOnly, overrideAccess: false }),
-    ).resolves.toBeDefined()
-    const posts = await payload.find({
-      collection: 'posts',
-      user: passwordOnly,
-      overrideAccess: false,
-      pagination: false,
-    })
-    expect(posts.docs.every((post) => post._status === 'published')).toBe(true)
+    const asPasswordOnly = async (collection: 'categories' | 'posts', slug: string) => {
+      const found = await payload.find({
+        collection,
+        where: { slug: { equals: slug } },
+        user: passwordOnly,
+        overrideAccess: false,
+      })
+      return found.totalDocs
+    }
+
+    expect(await asPasswordOnly('categories', publicSlug)).toBe(1)
+    expect(await asPasswordOnly('posts', publicSlug)).toBe(1)
+    expect(await asPasswordOnly('posts', draftSlug)).toBe(0)
   })
 
   it('allows a session that has entered the code', async () => {

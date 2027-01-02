@@ -127,7 +127,7 @@ export const SiteSettings: GlobalConfig = {
             },
             {
               platform: 'linkedin',
-              url: 'https://www.linkedin.com/in/adewoyin-oladipupo-usoro-267291100/',
+              url: 'https://www.linkedin.com/in/john-oladipupo-usoro-267291100/',
               label: 'LinkedIn',
             },
             {

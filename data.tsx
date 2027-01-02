@@ -37,7 +37,7 @@ export const social = [
   },
   {
     id: 2,
-    url: 'https://www.linkedin.com/in/adewoyin-oladipupo-usoro-267291100/',
+    url: 'https://www.linkedin.com/in/john-oladipupo-usoro-267291100/',
     icon: <FaLinkedin />,
     color: 'text-blue-500',
   },
