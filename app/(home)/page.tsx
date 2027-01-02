@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import React from 'react'
 import { getPayload } from 'payload'
 import config from '@payload-config'
@@ -9,6 +10,15 @@ import { getSiteSettings } from '@utils/getSiteSettings'
 // prerendered at build time. This also keeps `next build` free of any
 // database dependency.
 export const dynamic = 'force-dynamic'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { hero } = await getSiteSettings()
+
+  return {
+    title: `${hero.name} — ${hero.eyebrow} | aolausoro.tech`,
+    description: hero.lead,
+  }
+}
 
 export default async function Page() {
   const payload = await getPayload({ config })

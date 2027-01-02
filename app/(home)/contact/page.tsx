@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { Github, Linkedin } from 'lucide-react'
 import { FaStackOverflow } from 'react-icons/fa'
 
@@ -11,13 +12,15 @@ const SOCIAL_ICONS = {
   other: Github,
 } as const
 
+export const metadata: Metadata = { title: 'Contact | aolausoro.tech' }
+
 export default async function ContactPage() {
   const { contact, sectionHeadings } = await getSiteSettings()
   const { contactPage } = sectionHeadings
 
   return (
     <section className="border-edge grid grid-cols-1 border-2 md:grid-cols-[1fr_1.3fr]">
-      <div className="bg-[--tag-platform] border-edge border-b-2 px-8 py-11 md:border-r-2 md:border-b-0">
+      <div className="border-edge border-b-2 bg-[--tag-platform] px-8 py-11 md:border-r-2 md:border-b-0">
         <p className="label-mono text-ink-2 mb-2.5">{contactPage.eyebrow}</p>
         <h1 className="font-display text-ink mb-4 text-[52px] leading-[0.88] md:text-[68px]">
           {contactPage.heading}
@@ -38,7 +41,7 @@ export default async function ContactPage() {
           </div>
           <div className="border-b border-[color:var(--ink)]/22 py-3.5">
             <dt className="text-ink-3 mb-1 font-mono text-[11px] tracking-[0.1em]">BASED</dt>
-            <dd className="font-mono text-sm text-ink">{contact.location}</dd>
+            <dd className="text-ink font-mono text-sm">{contact.location}</dd>
           </div>
           <div className="py-3.5">
             <dt className="text-ink-3 mb-1 font-mono text-[11px] tracking-[0.1em]">RESPONSE</dt>
@@ -56,7 +59,7 @@ export default async function ContactPage() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={social.label}
-                className="border-edge hover:bg-accent-hot hover:text-on-accent flex flex-1 items-center justify-center border-r p-3.5 text-ink last:border-r-0"
+                className="border-edge hover:bg-accent-hot hover:text-on-accent text-ink flex flex-1 items-center justify-center border-r p-3.5 last:border-r-0"
               >
                 <Icon className="h-[18px] w-[18px]" />
               </a>

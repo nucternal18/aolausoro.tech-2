@@ -24,4 +24,5 @@ been updated after the last deploy; redeploying fixed that.
 
 - `/api/health` does not check the database.
 - Integration tests need a database and secret; CI provides both.
-- Temporary sudo for `claude-ops` is to be removed after this deploys.
+- Merged as PR #7 with an admin override; deploy verified, no stack traces in
+  API errors. Temporary sudo for `claude-ops` removed.

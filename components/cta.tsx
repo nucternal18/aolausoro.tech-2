@@ -23,8 +23,8 @@ export default function CTA({
 }) {
   return (
     <section className="border-static-navy bg-accent-hot border-t-2 border-b-2">
-      <div className="grid grid-cols-1 md:grid-cols-[1.6fr_1fr]">
-        <div className="border-static-navy px-6 py-11 md:border-r-2 md:px-10">
+      <div className="mx-auto grid max-w-[90rem] grid-cols-1 md:grid-cols-[1.6fr_1fr] md:px-(--gutter)">
+        <div className="border-static-navy px-(--gutter) py-11 md:border-r-2 md:pr-10 md:pl-0">
           <p className="text-on-accent mb-3.5 font-mono text-[11px] tracking-[0.14em]">
             {cta.eyebrow}
           </p>
@@ -38,7 +38,7 @@ export default function CTA({
         <div className="flex flex-col">
           <a
             href={`mailto:${email}`}
-            className="text-on-accent dark:bg-static-navy dark:text-static-paper border-static-navy hover:bg-static-navy hover:text-accent-hot dark:hover:bg-[--on-accent] flex flex-1 flex-col justify-center gap-2 border-b-2 px-6.5 py-7"
+            className="text-on-accent dark:bg-static-navy dark:text-static-paper border-static-navy hover:bg-static-navy hover:text-accent-hot flex flex-1 flex-col justify-center gap-2 border-b-2 px-(--gutter) py-7 md:px-6.5 dark:hover:bg-[--on-accent]"
           >
             <span className="dark:text-accent-hot font-mono text-[11px] tracking-[0.14em]">
               EMAIL ME
@@ -47,7 +47,7 @@ export default function CTA({
           </a>
           <a
             href="/contact"
-            className="text-on-accent border-static-navy hover:bg-static-navy hover:text-accent-hot flex flex-1 flex-col justify-center gap-2 border-b-2 px-6.5 py-7"
+            className="text-on-accent border-static-navy hover:bg-static-navy hover:text-accent-hot flex flex-1 flex-col justify-center gap-2 border-b-2 px-(--gutter) py-7 md:px-6.5"
           >
             <span className="font-mono text-[11px] tracking-[0.14em]">OR USE THE FORM</span>
             <span className="font-mono text-[15px]">/contact →</span>
@@ -56,7 +56,7 @@ export default function CTA({
             href={cvUrl ?? '#'}
             target={cvUrl ? '_blank' : undefined}
             rel={cvUrl ? 'noreferrer' : undefined}
-            className="text-on-accent hover:bg-static-navy hover:text-accent-hot flex flex-1 flex-col justify-center gap-2 px-6.5 py-7"
+            className="text-on-accent hover:bg-static-navy hover:text-accent-hot flex flex-1 flex-col justify-center gap-2 px-(--gutter) py-7 md:px-6.5"
           >
             <span className="font-mono text-[11px] tracking-[0.14em]">DOWNLOAD</span>
             <span className="font-mono text-[15px]">CV.PDF →</span>

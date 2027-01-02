@@ -33,7 +33,7 @@ export function Hero({
         className="grid-rules pointer-events-none absolute inset-0 grid grid-cols-12"
       />
 
-      <div className="relative px-6 pt-14 md:px-10">
+      <div className="page-shell relative pt-10 md:pt-14">
         <div className="mb-7 flex flex-wrap items-center gap-3">
           <span className="bg-ink text-accent-hot px-[11px] py-2 font-mono text-[11px] tracking-[0.14em]">
             {hero.eyebrow}
@@ -43,13 +43,13 @@ export function Hero({
           </span>
         </div>
 
-        <h1 className="font-display text-ink text-[62px] leading-[0.84] tracking-[0.004em] md:text-[158px] md:leading-[0.82]">
+        <h1 className="font-display text-ink text-[clamp(2.75rem,13vw,9.875rem)] leading-[0.84] tracking-[0.004em] wrap-anywhere md:leading-[0.82]">
           {rest}
           <br />
           <span className="text-outline">{last}</span>
         </h1>
 
-        <div className="border-edge mt-8 grid gap-10 border-t-2 pt-6 md:grid-cols-[2fr_1fr]">
+        <div className="border-edge mt-8 grid grid-cols-1 gap-10 border-t-2 pt-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>
             <p className="text-ink mb-5 max-w-[560px] text-[17px] leading-[1.6]">{hero.lead}</p>
 
@@ -96,15 +96,15 @@ export function Hero({
           <dl className="flex flex-col border-t border-[color:var(--rule)]">
             <div className="rule-y flex justify-between gap-3 py-2.5">
               <dt className="text-ink-3 font-mono text-[11px] tracking-[0.1em]">BASED</dt>
-              <dd className="font-mono text-xs text-ink">{location}</dd>
+              <dd className="text-ink font-mono text-xs">{location}</dd>
             </div>
             <div className="rule-y flex justify-between gap-3 py-2.5">
               <dt className="text-ink-3 font-mono text-[11px] tracking-[0.1em]">STATUS</dt>
-              <dd className="font-mono text-xs text-ink">{status}</dd>
+              <dd className="text-ink font-mono text-xs">{status}</dd>
             </div>
             <div className="rule-y flex justify-between gap-3 py-2.5">
               <dt className="text-ink-3 font-mono text-[11px] tracking-[0.1em]">SHIPPED</dt>
-              <dd className="font-mono text-xs text-ink">{shippedLabel}</dd>
+              <dd className="text-ink font-mono text-xs">{shippedLabel}</dd>
             </div>
             <div className="flex justify-between gap-3 py-2.5">
               <dt className="text-ink-3 font-mono text-[11px] tracking-[0.1em]">EMAIL</dt>
