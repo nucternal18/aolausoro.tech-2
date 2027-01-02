@@ -5,6 +5,8 @@ import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { s3Storage } from '@payloadcms/storage-s3'
 import { payloadTotp } from 'payload-totp'
+import { forceTotpSetup, requireSecondFactor } from '@access/secondFactor'
+import { limitTotpAttempts } from '@access/totpAttemptLimit'
 import type { Plugin } from 'payload'
 import { revalidateRedirects } from '@hooks/revalidateRedirects'
 import type { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
@@ -123,13 +125,16 @@ export const plugins: Plugin[] = [
       },
     },
   }),
-  // Must stay last — it wraps every collection/global already registered.
-  // disableAccessWrapper keeps public `anyone`-read content (Projects, Posts,
-  // Categories, Media) reachable without a session.
+  // The plugin's own wrapper rejects anonymous visitors, so it is off and
+  // requireSecondFactor below enforces the code instead.
   payloadTotp({
     collection: 'users',
-    forceSetup: process.env.NODE_ENV !== 'test' && process.env.TOTP_FORCE_SETUP !== 'false',
+    forceSetup: forceTotpSetup,
     disableAccessWrapper: true,
     totp: { issuer: 'aolausoro.tech' },
   }),
+  // Must follow payloadTotp, which adds the code endpoints it wraps.
+  limitTotpAttempts,
+  // Must stay last — it wraps every collection/global already registered.
+  requireSecondFactor,
 ]
