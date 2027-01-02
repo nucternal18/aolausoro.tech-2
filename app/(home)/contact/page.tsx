@@ -39,13 +39,9 @@ export default async function ContactPage() {
               </a>
             </dd>
           </div>
-          <div className="border-b border-[color:var(--ink)]/22 py-3.5">
+          <div className="py-3.5">
             <dt className="text-ink-3 mb-1 font-mono text-[11px] tracking-[0.1em]">BASED</dt>
             <dd className="text-ink font-mono text-sm">{contact.location}</dd>
-          </div>
-          <div className="py-3.5">
-            <dt className="text-ink-3 mb-1 font-mono text-[11px] tracking-[0.1em]">RESPONSE</dt>
-            <dd className="text-accent-text font-mono text-sm">{contact.responsePromise}</dd>
           </div>
         </dl>
 

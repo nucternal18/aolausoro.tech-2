@@ -1597,7 +1597,6 @@ export interface SiteSetting {
     primaryCtaLabel: string;
     secondaryCtaLabel: string;
     statLocation: string;
-    statStatus: string;
   };
   ticker: {
     message: string;
@@ -1614,7 +1613,6 @@ export interface SiteSetting {
   contact: {
     email: string;
     location: string;
-    responsePromise: string;
     socialLinks: {
       platform: 'github' | 'linkedin' | 'stackoverflow' | 'other';
       url: string;
@@ -1631,6 +1629,14 @@ export interface SiteSetting {
     bio: string;
     buttonLabel: string;
     colophon: string;
+  };
+  security: {
+    eyebrow: string;
+    heading: string;
+    points: {
+      text: string;
+      id?: string | null;
+    }[];
   };
   sectionHeadings: {
     work: {
@@ -1681,7 +1687,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         primaryCtaLabel?: T;
         secondaryCtaLabel?: T;
         statLocation?: T;
-        statStatus?: T;
       };
   ticker?:
     | T
@@ -1706,7 +1711,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         email?: T;
         location?: T;
-        responsePromise?: T;
         socialLinks?:
           | T
           | {
@@ -1729,6 +1733,18 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         bio?: T;
         buttonLabel?: T;
         colophon?: T;
+      };
+  security?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
       };
   sectionHeadings?:
     | T

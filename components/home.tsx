@@ -5,6 +5,7 @@ import { Hero } from './hero'
 import { Footer } from './Footer'
 import { PortfolioComponent } from './portfolio-component'
 import { Skills } from './skills'
+import { Security } from './security'
 import CTA from './cta'
 
 // types
@@ -35,11 +36,11 @@ export default function HomeComponent({
           hero={siteSettings.hero}
           ticker={siteSettings.ticker}
           location={siteSettings.contact.location}
-          status={siteSettings.hero.statStatus}
           email={siteSettings.contact.email}
           projectsTotalDocs={projectsTotalDocs}
         />
         <div className="space-y-20">
+          <Security security={siteSettings.security} />
           <PortfolioComponent projects={projects} heading={siteSettings.sectionHeadings.work} />
           <Skills heading={siteSettings.sectionHeadings.stack} groups={stackGroups} />
           <CTA cta={siteSettings.cta} email={siteSettings.contact.email} cvUrl={cvUrl} />

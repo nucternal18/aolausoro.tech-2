@@ -46,9 +46,6 @@ export function Footer({ siteSettings }: { siteSettings: SiteSetting }) {
                   {link.label}
                 </Link>
               ))}
-              <Link href="/admin" className="hover:text-accent-hot text-ink font-mono text-[13px]">
-                ADMIN
-              </Link>
             </div>
           </nav>
 

@@ -16,7 +16,7 @@ export const SiteSettings: GlobalConfig = {
       name: 'hero',
       type: 'group',
       fields: [
-        { name: 'eyebrow', type: 'text', required: true, defaultValue: 'FULL-STACK ENGINEER' },
+        { name: 'eyebrow', type: 'text', required: true, defaultValue: 'CYBERSECURITY + SOFTWARE' },
         {
           name: 'stackLine',
           type: 'text',
@@ -37,7 +37,7 @@ export const SiteSettings: GlobalConfig = {
           type: 'textarea',
           required: true,
           defaultValue:
-            'I design, build and deploy full-stack web products end to end — a Next.js front end, a typed API behind it, and the Docker pipeline that puts it in production on my own infrastructure.',
+            'Security is my background. Software is what I bring with it. I spent more than six years as a Security Engineer, the only one for more than 1,200 users and devices. I also design, build and deploy web and mobile products.',
         },
         {
           name: 'terminalLines',
@@ -49,14 +49,13 @@ export const SiteSettings: GlobalConfig = {
             { name: 'output', type: 'text', required: true },
           ],
           defaultValue: [
-            { prompt: 'whoami', output: 'adewoyin — full-stack engineer, london' },
+            { prompt: 'whoami', output: 'adewoyin — cybersecurity + software, london' },
             { prompt: 'cat stack.txt', output: 'next.js · node · typescript · docker · mongodb' },
           ],
         },
         { name: 'primaryCtaLabel', type: 'text', required: true, defaultValue: 'SEE THE WORK' },
         { name: 'secondaryCtaLabel', type: 'text', required: true, defaultValue: 'CV (PDF)' },
         { name: 'statLocation', type: 'text', required: true, defaultValue: 'LONDON, UK' },
-        { name: 'statStatus', type: 'text', required: true, defaultValue: 'OPEN TO WORK' },
       ],
     },
     {
@@ -66,9 +65,9 @@ export const SiteSettings: GlobalConfig = {
       minRows: 1,
       fields: [{ name: 'message', type: 'text', required: true }],
       defaultValue: [
-        { message: 'CURRENTLY · MIGRATING AOLAUSORO.TECH ONTO PAYLOAD CMS' },
-        { message: 'OPEN TO CONTRACT + PERMANENT ROLES' },
-        { message: 'REPLIES WITHIN A DAY' },
+        { message: 'CYBERSECURITY + SOFTWARE' },
+        { message: 'PASSED A CYBER ESSENTIALS PLUS AUDIT' },
+        { message: 'INCIDENT RESPONSE AND THREAT MONITORING' },
       ],
     },
     {
@@ -91,7 +90,7 @@ export const SiteSettings: GlobalConfig = {
             { label: 'CONTACT', href: '/contact' },
           ],
         },
-        { name: 'ctaLabel', type: 'text', required: true, defaultValue: 'HIRE ME' },
+        { name: 'ctaLabel', type: 'text', required: true, defaultValue: 'GET IN TOUCH' },
       ],
     },
     {
@@ -100,12 +99,6 @@ export const SiteSettings: GlobalConfig = {
       fields: [
         { name: 'email', type: 'email', required: true, defaultValue: 'adewoyin@aolausoro.tech' },
         { name: 'location', type: 'text', required: true, defaultValue: 'LONDON, UK' },
-        {
-          name: 'responsePromise',
-          type: 'text',
-          required: true,
-          defaultValue: 'REPLIES WITHIN A DAY',
-        },
         {
           name: 'socialLinks',
           type: 'array',
@@ -150,14 +143,18 @@ export const SiteSettings: GlobalConfig = {
       name: 'cta',
       type: 'group',
       fields: [
-        { name: 'eyebrow', type: 'text', required: true, defaultValue: '04 / CONTACT' },
-        { name: 'heading', type: 'text', required: true, defaultValue: 'Got a role or a build?' },
+        { name: 'eyebrow', type: 'text', required: true, defaultValue: '05 / CONTACT' },
+        {
+          name: 'heading',
+          type: 'text',
+          required: true,
+          defaultValue: 'Talk to me about security or software',
+        },
         {
           name: 'body',
           type: 'textarea',
           required: true,
-          defaultValue:
-            "I'm open to contract and permanent full-stack work. Email is the fastest route and I reply within a day — tell me what you're building and where it's stuck.",
+          defaultValue: "Email is the quickest route. Tell me what you're working on.",
         },
       ],
     },
@@ -169,8 +166,7 @@ export const SiteSettings: GlobalConfig = {
           name: 'bio',
           type: 'textarea',
           required: true,
-          defaultValue:
-            'Adewoyin Oladipupo-Usoro — full-stack engineer. Currently open to contract and permanent roles.',
+          defaultValue: 'Adewoyin Oladipupo-Usoro — cybersecurity and software.',
         },
         {
           name: 'buttonLabel',
@@ -187,6 +183,28 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     {
+      name: 'security',
+      type: 'group',
+      fields: [
+        { name: 'eyebrow', type: 'text', required: true, defaultValue: '02 / SECURITY' },
+        { name: 'heading', type: 'text', required: true, defaultValue: 'Security' },
+        {
+          name: 'points',
+          type: 'array',
+          required: true,
+          minRows: 1,
+          fields: [{ name: 'text', type: 'text', required: true }],
+          defaultValue: [
+            { text: 'Passed a Cyber Essentials Plus audit' },
+            { text: 'Incident response and threat monitoring' },
+            { text: 'Firewalls, patching, vulnerability scanning and endpoint protection' },
+            { text: 'Email filtering and phishing defence' },
+            { text: 'Identity and access in Microsoft 365, Entra ID and Active Directory' },
+          ],
+        },
+      ],
+    },
+    {
       name: 'sectionHeadings',
       type: 'group',
       fields: [
@@ -194,7 +212,7 @@ export const SiteSettings: GlobalConfig = {
           name: 'work',
           type: 'group',
           fields: [
-            { name: 'eyebrow', type: 'text', required: true, defaultValue: '02 / FEATURED WORK' },
+            { name: 'eyebrow', type: 'text', required: true, defaultValue: '03 / FEATURED WORK' },
             { name: 'heading', type: 'text', required: true, defaultValue: 'Selected projects' },
             {
               name: 'description',
@@ -209,7 +227,7 @@ export const SiteSettings: GlobalConfig = {
           name: 'stack',
           type: 'group',
           fields: [
-            { name: 'eyebrow', type: 'text', required: true, defaultValue: '03 / STACK' },
+            { name: 'eyebrow', type: 'text', required: true, defaultValue: '04 / STACK' },
             { name: 'heading', type: 'text', required: true, defaultValue: 'What I work in' },
             {
               name: 'description',
@@ -247,8 +265,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'body',
               type: 'textarea',
               required: true,
-              defaultValue:
-                "Roles, contracts, or a build that's stuck — tell me what you need and I'll reply within a day.",
+              defaultValue: 'Tell me about the security or software question you have.',
             },
           ],
         },

@@ -34,7 +34,7 @@ for (const width of WIDTHS) {
     await page.locator('#hero h1').waitFor()
 
     // The first text block of each band; none may touch the screen edge.
-    for (const selector of ['#hero h1', '#work h2', '#stack h2', 'footer p']) {
+    for (const selector of ['#hero h1', '#security h2', '#work h2', '#stack h2', 'footer p']) {
       const box = await page.locator(selector).first().boundingBox()
       expect(box?.x, selector).toBeGreaterThanOrEqual(16)
     }
