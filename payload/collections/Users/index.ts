@@ -7,6 +7,8 @@ const Users: CollectionConfig<'users'> = {
     tokenExpiration: 60 * 60 * 8, // 8h admin session
     maxLoginAttempts: 5,
     lockTime: 1000 * 60 * 10, // 10m
+    // Also applies to the two-factor cookie. Off in development, which runs over plain HTTP.
+    cookies: { sameSite: 'Lax', secure: process.env.NODE_ENV === 'production' },
   },
   admin: {
     useAsTitle: 'name',
@@ -38,6 +40,11 @@ const Users: CollectionConfig<'users'> = {
       name: 'isAdmin',
       type: 'checkbox',
       defaultValue: false,
+      // Users may edit their own record, so the role needs its own rule.
+      access: {
+        create: ({ req: { user } }) => Boolean(user?.isAdmin),
+        update: ({ req: { user } }) => Boolean(user?.isAdmin),
+      },
     },
   ],
   timestamps: true,

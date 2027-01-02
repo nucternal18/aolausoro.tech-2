@@ -1,4 +1,4 @@
-import type { Access, AccessArgs, Plugin } from 'payload'
+import type { Access, AccessArgs, Plugin, SanitizedConfig } from 'payload'
 
 /** Same switch the payload-totp plugin uses: off in tests, or by env for local work. */
 export const forceTotpSetup =
@@ -69,3 +69,16 @@ export const requireSecondFactor: Plugin = (config) => ({
     }
   }) as typeof config.globals,
 })
+
+/**
+ * Payload adds its own collections (folders, edit locks, preferences) after the
+ * plugins have run, so they are guarded once the config has been built.
+ */
+export const guardInternalCollections = (config: SanitizedConfig): SanitizedConfig => {
+  for (const collection of config.collections) {
+    if (collection.slug.startsWith('payload-')) {
+      collection.access = guard(collection.access) as typeof collection.access
+    }
+  }
+  return config
+}
