@@ -23,7 +23,5 @@ Branch `fix/home-responsive`.
 ## Open
 
 - Project modal: the two close buttons and the off-screen close button on phones
-  are fixed on `fix/project-modal-close` (uncommitted, not deployed).
-- Project modal: its dark backdrop is hidden under the default light one from
-  `DialogContent`.
+  are fixed in PR #9, along with its hidden dark backdrop.
 - Project cards label the year from the CMS creation date.
