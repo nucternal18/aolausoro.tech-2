@@ -11,7 +11,6 @@ export function Hero({
   hero,
   ticker,
   location,
-  status,
   email,
   projectsTotalDocs,
 }: {
@@ -19,7 +18,6 @@ export function Hero({
   hero: SiteSetting['hero']
   ticker: SiteSetting['ticker']
   location: string
-  status: string
   email: string
   projectsTotalDocs: number
 }) {
@@ -69,7 +67,7 @@ export function Hero({
                   </p>
                 ))}
                 <p className="font-mono text-[13px] leading-[1.5]">
-                  <span className="text-accent-text">$</span> availability
+                  <span className="text-accent-text">$</span>
                   <span className="bg-accent-hot animate-caret ml-1.5 inline-block h-[15px] w-2 align-[-2px]" />
                 </p>
               </div>
@@ -97,10 +95,6 @@ export function Hero({
             <div className="rule-y flex justify-between gap-3 py-2.5">
               <dt className="text-ink-3 font-mono text-[11px] tracking-[0.1em]">BASED</dt>
               <dd className="text-ink font-mono text-xs">{location}</dd>
-            </div>
-            <div className="rule-y flex justify-between gap-3 py-2.5">
-              <dt className="text-ink-3 font-mono text-[11px] tracking-[0.1em]">STATUS</dt>
-              <dd className="text-ink font-mono text-xs">{status}</dd>
             </div>
             <div className="rule-y flex justify-between gap-3 py-2.5">
               <dt className="text-ink-3 font-mono text-[11px] tracking-[0.1em]">SHIPPED</dt>

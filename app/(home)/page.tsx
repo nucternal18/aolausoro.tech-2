@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { hero } = await getSiteSettings()
 
   return {
-    title: `${hero.name} — ${hero.eyebrow} | aolausoro.tech`,
+    title: `${hero.name} | Cybersecurity and software`,
     description: hero.lead,
   }
 }
