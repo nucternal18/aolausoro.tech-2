@@ -28,7 +28,7 @@ test('Security section lists the five points, before the projects', async ({ pag
 
 test('footer does not link to the admin panel', async ({ page }) => {
   await page.goto(`${BASE}/`)
-  await expect(page.locator('footer a[href^="/admin"]')).toHaveCount(0)
+  await expect(page.locator('footer a[href*="/admin"]')).toHaveCount(0)
 })
 
 for (const path of ['/', '/contact', '/posts', '/search']) {
