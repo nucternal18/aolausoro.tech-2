@@ -10,6 +10,9 @@ const defaultOpenGraph: Metadata['openGraph'] = {
   images: [
     {
       url: `${getServerSideURL()}${DEFAULT_OG_IMAGE}`,
+      width: 512,
+      height: 512,
+      alt: `${SITE_NAME} logo`,
     },
   ],
   siteName: SITE_NAME,
