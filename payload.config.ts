@@ -21,6 +21,7 @@ import { SiteSettings } from './payload/globals/SiteSettings'
 import { plugins } from './plugins'
 import { defaultLexical } from '@fields/defaultLexical'
 import { getServerSideURL } from '@utils/getURL'
+import { guardInternalCollections } from './access/secondFactor'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -119,4 +120,4 @@ export default buildConfig({
   // Debug returns server stack traces in API errors, so keep it out of production.
   debug: process.env.NODE_ENV !== 'production',
   sharp,
-})
+}).then(guardInternalCollections)
