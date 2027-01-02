@@ -22,5 +22,6 @@ Branch `fix/home-responsive`.
 
 ## Open
 
-- Project modal shows two close buttons (older bug).
+- Project modal: the two close buttons and the off-screen close button on phones
+  are fixed in PR #9, along with its hidden dark backdrop.
 - Project cards label the year from the CMS creation date.
