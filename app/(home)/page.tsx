@@ -4,6 +4,8 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import HomeComponent from '@/components/home'
 import { getSiteSettings } from '@utils/getSiteSettings'
+import { getServerSideURL } from '@utils/getURL'
+import { mergeOpenGraph } from '@utils/mergeOpenGraph'
 
 // The homepage renders live CMS content (projects, CV, latest posts) pulled
 // through Payload's local API, so it is rendered per-request rather than
@@ -14,9 +16,15 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   const { hero } = await getSiteSettings()
 
+  const title = `${hero.name} | Cybersecurity and software`
+  const description = hero.lead
+  const openGraph = mergeOpenGraph({ title, description, url: getServerSideURL() })
+
   return {
-    title: `${hero.name} | Cybersecurity and software`,
-    description: hero.lead,
+    title,
+    description,
+    openGraph,
+    twitter: { card: 'summary', title, description, images: openGraph?.images },
   }
 }
 
