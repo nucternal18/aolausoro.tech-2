@@ -108,7 +108,7 @@ export function Skills({
               key={logo.name}
               src={logo.url}
               alt={logo.name}
-              className="h-16 w-full border-r border-[color:var(--rule)] px-4 py-4 opacity-80 brightness-[1.7] grayscale last:border-r-0 nth-[4n]:border-r-0 lg:w-auto lg:px-6 lg:nth-[4n]:border-r"
+              className="h-16 w-full border-r border-[color:var(--rule)] object-contain px-4 py-4 opacity-80 brightness-[1.7] grayscale last:border-r-0 nth-[4n]:border-r-0 lg:w-auto lg:px-6 lg:nth-[4n]:border-r"
             />
           ))}
         </div>

@@ -14,10 +14,10 @@ for (const width of WIDTHS) {
       // Content inside an overflow-hidden box is clipped rather than scrollable,
       // so page scrollWidth alone would miss it. The ticker is meant to clip.
       const clipped = [...document.querySelectorAll('h1 span, h1, dd, footer p, #stack img')]
-        .filter(
-          (el) =>
-            el.getBoundingClientRect().right > viewport + 1 || el.scrollWidth > el.clientWidth + 1,
-        )
+        .filter((el) => {
+          const box = el.getBoundingClientRect()
+          return box.left < -1 || box.right > viewport + 1 || el.scrollWidth > el.clientWidth + 1
+        })
         .map((el) => (el.textContent || el.getAttribute('alt') || '').trim())
       return { pageScroll: document.documentElement.scrollWidth - viewport, clipped }
     })
@@ -38,5 +38,29 @@ for (const width of WIDTHS) {
       const box = await page.locator(selector).first().boundingBox()
       expect(box?.x, selector).toBeGreaterThanOrEqual(16)
     }
+  })
+}
+
+// Search and the theme switch must stay reachable at every width.
+for (const width of [375, 900]) {
+  test(`search and theme controls are reachable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('http://localhost:3000/')
+    await page.locator('#hero h1').waitFor()
+    if (width < 768) await page.getByRole('button', { name: 'Menu' }).click()
+
+    await expect(page.getByRole('link', { name: /search/i })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Toggle theme' })).toBeVisible()
+  })
+}
+
+for (const [path, title] of [
+  ['/contact', 'Contact | aolausoro.tech'],
+  ['/search', 'Search | aolausoro.tech'],
+] as const) {
+  test(`${path} has its own title and no home description`, async ({ page }) => {
+    await page.goto(`http://localhost:3000${path}`)
+    await expect(page).toHaveTitle(title)
+    await expect(page.locator('meta[name="description"]')).toHaveCount(0)
   })
 }
